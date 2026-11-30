@@ -46,7 +46,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     id: "vyzeram-mladsie",
-    quote: "Okrem toho som pekne vypnutá, syn mi hovorí, že vyzerám o 5 rokov mladšie. Zatiaľ je všetko súmerné.",
+    quote: "Syn mi hovorí, že vyzerám o 5 rokov mladšie. Zatiaľ je všetko súmerné. Ďakujem veľmi pekne.",
     attribution: "Klientka LINA ESTETIKA",
     treatment: { slug: "botulotoxin", label: "Mimické vrásky" },
     source: "recenzie (1) — WhatsApp conversation, 15:17 + 15:20 (one client)",
