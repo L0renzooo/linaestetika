@@ -90,6 +90,9 @@ export function Hero() {
           <p data-hero-item data-reveal="self" className="mt-4 max-w-[440px] text-lead text-ink/70 lg:mt-6">
             Moderná estetická starostlivosť s dôrazom na kvalitu pokožky, prirodzené výsledky a individuálny prístup.
           </p>
+          <p data-hero-item data-reveal="self" className="mt-4 max-w-[440px] text-lead text-ink/70 lg:mt-6">
+            Modelácia pier už od 89€, botulotoxín 2 oblasť 150€.
+          </p>
           <div data-hero-item data-reveal="self" className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center lg:mt-8">
             <SpecularBookingButton className="w-full justify-center sm:w-auto" />
             <Link href="/osetrenia" className={buttonClass("outline", "md", "w-full bg-transparent sm:w-auto")}>
