@@ -33,7 +33,7 @@ export default function ContactPage() {
             Navštívte nás <strong className="font-medium">v Senci.</strong>
           </>
         }
-        lead="Nájdete nás na Námestí 1. mája 20/1 v Senci. Termín si rezervujete pohodlne online."
+        lead="Nájdete nás na Námestí 1. mája 20/1 v Senci. Termín si rezervujete pohodlne online alebo telefonicky,"
         aside={
           <div className="flex lg:justify-end">
             <a
