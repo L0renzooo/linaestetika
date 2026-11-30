@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import { avantGarde } from "@/lib/fonts";
-import { siteConfig } from "@/config/site";
+import { location, mapsListingUrl, siteConfig } from "@/config/site";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
@@ -55,6 +55,8 @@ const jsonLd = {
     addressLocality: siteConfig.address.city,
     addressCountry: siteConfig.address.countryCode,
   },
+  geo: { "@type": "GeoCoordinates", latitude: location.lat, longitude: location.lng },
+  hasMap: mapsListingUrl,
   telephone: siteConfig.phone.display,
   areaServed: ["Senec", "Bratislavský kraj"],
 };

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { formatDuration } from "@/data/services";
+import { siteConfig } from "@/config/site";
 import { categories, getTreatment, treatmentPrice, treatmentServices, treatments, type Treatment } from "@/data/treatments";
 import { signatureConcepts } from "@/data/signature";
 import { pageMetadata } from "@/lib/metadata";
@@ -34,7 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const price = treatmentPrice(t.slug);
   return pageMetadata({
     title: `${t.name} Senec`,
-    description: `${t.summary} ${price ? `Cena ${price}. ` : ""}LINA ESTETIKA, Mierové námestie 11, Senec.`,
+    description: `${t.summary} ${price ? `Cena ${price}. ` : ""}LINA ESTETIKA, ${siteConfig.address.street}, ${siteConfig.address.city}.`,
     path: `/osetrenia/${t.slug}`,
   });
 }

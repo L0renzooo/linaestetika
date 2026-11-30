@@ -48,3 +48,10 @@ export function scrollToTarget(target: string | HTMLElement, { extraOffset = 0, 
     el.focus({ preventScroll: true });
   }
 }
+
+/** Lock / unlock page scrolling for modals (pauses Lenis and native scroll; keeps the scroll position). */
+export function lockPageScroll(lock: boolean) {
+  if (lock) lenisInstance?.stop();
+  else lenisInstance?.start();
+  document.documentElement.style.overflow = lock ? "hidden" : "";
+}

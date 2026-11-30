@@ -1,4 +1,8 @@
 import { pageMetadata } from "@/lib/metadata";
+import { fullAddress, mapsDirectionsUrl } from "@/config/site";
+import { buttonClass } from "@/components/ui/buttonStyles";
+import { ArrowUpRightIcon, PinIcon } from "@/components/ui/icons";
+import { EntranceGuide } from "@/components/contact/EntranceGuide";
 import { PageHero } from "@/components/layout/PageHero";
 import { Contact } from "@/components/home/Contact";
 import { Reveal } from "@/components/motion/Reveal";
@@ -7,7 +11,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 
 export const metadata = pageMetadata({
   title: "Kontakt",
-  description: "LINA ESTETIKA, Mierové námestie 11, Senec. Rezervácie online cez Bookio, otvorené pondelok – sobota podľa objednávok.",
+  description: "LINA ESTETIKA, Námestie 1. mája 20/1, Senec. Rezervácie online cez Bookio, otvorené pondelok – sobota podľa objednávok.",
   path: "/kontakt",
 });
 
@@ -29,9 +33,25 @@ export default function ContactPage() {
             Navštívte nás <strong className="font-medium">v Senci.</strong>
           </>
         }
-        lead="Nájdete nás na Mierovom námestí 11. Termín si rezervujete online — rýchlo a bez telefonovania."
+        lead="Nájdete nás na Námestí 1. mája 20/1 v Senci. Termín si rezervujete pohodlne online."
+        aside={
+          <div className="flex lg:justify-end">
+            <a
+              href={mapsDirectionsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonClass("outline", "md", "w-full sm:w-auto lg:h-13 lg:px-7 lg:text-[15px]")}
+            >
+              <PinIcon className="size-4 text-primary" />
+              Navigovať
+              <span className="sr-only"> na adresu {fullAddress} v Mapách Google (otvorí sa v novom okne)</span>
+              <ArrowUpRightIcon className="size-4" />
+            </a>
+          </div>
+        }
       />
       <Contact id="kontaktne-udaje" />
+      <EntranceGuide />
       <section aria-labelledby="rezervacia-faq" className="section-y pt-0">
         <div className="container-site grid gap-x-12 gap-y-8 lg:grid-cols-12">
           <Reveal className="lg:col-span-4">

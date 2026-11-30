@@ -5,6 +5,8 @@ import { SignatureSwap } from "@/components/home/SignatureSwap";
 import { Approach } from "@/components/home/Approach";
 import { PricingPreview } from "@/components/home/PricingPreview";
 import { Contact } from "@/components/home/Contact";
+import { Testimonials } from "@/components/home/Testimonials";
+import { CampaignPopup } from "@/components/campaign/CampaignPopup";
 import { FaceMap } from "@/components/treatments/FaceMap";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 
@@ -40,7 +42,9 @@ export default function HomePage() {
       <SignatureSwap />
       <Approach />
       <PricingPreview />
+      <Testimonials />
       <Contact />
+      <CampaignPopup />
     </>
   );
 }

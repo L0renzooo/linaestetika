@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { fullAddress, mapsDirectionsUrl, siteConfig } from "@/config/site";
+import { fullAddress, mapsListingUrl, siteConfig } from "@/config/site";
 import { footerNav } from "@/data/navigation";
 import { treatmentHref, treatments } from "@/data/treatments";
 import { Logo } from "@/components/ui/Logo";
@@ -63,7 +63,7 @@ export function Footer() {
             </a>
           </address>
           <a
-            href={mapsDirectionsUrl}
+            href={mapsListingUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-2 inline-flex min-h-9 items-center text-[15px] font-medium underline decoration-ink/25 underline-offset-4 transition-colors hover:text-primary hover:decoration-primary"

@@ -5,12 +5,17 @@ import Link from "next/link";
 import { useRef } from "react";
 import { images } from "@/data/images";
 import { siteConfig } from "@/config/site";
+import { heroPromo, isPublishable } from "@/config/promotions";
+import { formatPrice, getService } from "@/data/services";
 import { gsap, motion, useGSAP } from "@/components/motion/gsap";
 import { SplitText } from "@/components/motion/SplitText";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SpecularBookingButton } from "@/components/ui/SpecularBookingButton";
 import { buttonClass } from "@/components/ui/buttonStyles";
 import { ArrowIcon, CheckIcon, PinIcon } from "@/components/ui/icons";
+
+/** Price from the Bookio service data, with a non-breaking space before €. */
+const promoPrice = (id: string) => formatPrice(getService(id)).replace(" €", " €");
 
 /**
  * Homepage hero.
@@ -90,9 +95,14 @@ export function Hero() {
           <p data-hero-item data-reveal="self" className="mt-4 max-w-[440px] text-lead text-ink/70 lg:mt-6">
             Moderná estetická starostlivosť s dôrazom na kvalitu pokožky, prirodzené výsledky a individuálny prístup.
           </p>
-          <p data-hero-item data-reveal="self" className="mt-4 max-w-[440px] text-lead text-ink/70 lg:mt-6">
-            Modelácia pier už od 89€, botulotoxín 2 oblasť 150€.
-          </p>
+          {isPublishable(heroPromo) && (
+            <p data-hero-item data-reveal="self" className="mt-4 max-w-[460px] border-l-2 border-peach py-0.5 pl-4 text-[15px] leading-relaxed text-ink/75 lg:mt-5">
+              <span className="font-medium text-ink">Modelácia pier</span> už od{" "}
+              <span className="font-semibold whitespace-nowrap text-primary-hover">{promoPrice(heroPromo.lipsServiceId)}</span>,{" "}
+              <span className="font-medium text-ink">botulotoxín – 2&nbsp;oblasti</span> za{" "}
+              <span className="font-semibold whitespace-nowrap text-primary-hover">{promoPrice(heroPromo.botoxServiceId)}</span>.
+            </p>
+          )}
           <div data-hero-item data-reveal="self" className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center lg:mt-8">
             <SpecularBookingButton className="w-full justify-center sm:w-auto" />
             <Link href="/osetrenia" className={buttonClass("outline", "md", "w-full bg-transparent sm:w-auto")}>
