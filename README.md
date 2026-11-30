@@ -69,16 +69,15 @@ was chosen as one set (light warm skin tones, neutral light backgrounds). Hero: 
 
 Domain (`siteConfig.url`), Bookio discrepancies D1–D11, phone publication consent, reviews source, approved results, client approval of all treatment copy, font licence (files in `/public/fonts`), own photography.
 
-## Promotions, testimonials & approvals (iteration 4)
+## Promotions & testimonials (iteration 4)
 
-| What | Where | Switch |
+| What | Where | Settings |
 |---|---|---|
-| Hero price line (pery 89 €, botulotoxín 2 oblasti 150 €) | `src/config/promotions.ts` → `heroPromo` | `approved` |
-| Christmas pop-up (artwork in `public/images/campaigns/`) | `src/config/promotions.ts` → `campaign` | `enabled`, `approved`, `delayMs`, `frequency`, `endsAt` |
-| Client testimonials (excerpts + internal source/edit notes) | `src/data/testimonials.ts` | `approved` per item |
+| Hero price line (pery 89 €, botulotoxín 2 oblasti 150 €) | `src/config/promotions.ts` → `heroPromo` | service ids |
+| Christmas pop-up (artwork in `public/images/campaigns/`) | `src/config/promotions.ts` → `campaign` | `enabled`, `delayMs`, `frequency`, `endsAt` |
+| Client testimonials (excerpts + internal source/edit notes) | `src/data/testimonials.ts` | one entry per quote |
 
-`approved: false` = visible only in `next dev` (design preview), never in the production build.
-Testimonials are filtered in a server component, so unapproved quotes are not shipped to the browser.
+Testimonials are mapped in a server component, so the internal notes are not shipped to the browser.
 The pop-up stops automatically from 1 Jan 2027 00:00 (Europe/Bratislava). Prices shown in the hero
 line are read from `src/data/services.ts` — never typed by hand.
 

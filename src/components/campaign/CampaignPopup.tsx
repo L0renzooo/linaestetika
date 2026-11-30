@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { campaign, isCampaignActive, isPublishable } from "@/config/promotions";
+import { campaign, isCampaignActive } from "@/config/promotions";
 import { gsap, motion } from "@/components/motion/gsap";
 import { CloseIcon } from "@/components/ui/icons";
 import { lockPageScroll } from "@/lib/scroll";
@@ -106,7 +106,7 @@ export function CampaignPopup() {
 
   // Static flags only here (no date check during render → no hydration mismatch after expiry;
   // the expiry date is checked in the scheduling effect above).
-  if (!campaign.enabled || !isPublishable(campaign)) return null;
+  if (!campaign.enabled) return null;
 
   const { desktop, mobile } = campaign.images;
 

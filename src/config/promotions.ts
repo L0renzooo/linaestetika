@@ -1,29 +1,14 @@
 import { siteConfig } from "./site";
 
 /**
- * Promotions — one place to enable, approve, update or retire promotional content.
- *
- * Publication rule (same for every item here and for testimonials):
- *  - `approved: false` → visible only in local development (`next dev`) for design review,
- *    never in the production build / live website.
- *  - `approved: true`  → published.
- *
- * Approval should cover: price check against Bookio, campaign terms, and advertising
- * compliance (botulinum toxin is a prescription-only medicinal product — advertising it
- * to the general public is restricted in Slovakia/EU; confirm with the responsible physician).
+ * Promotions — one place to enable, update or retire promotional content.
  */
-export const isDev = process.env.NODE_ENV !== "production";
-
-export function isPublishable(item: { approved: boolean }) {
-  return item.approved || isDev;
-}
 
 /* ------------------------------------------------------------------
    Homepage hero — short price highlight under the description.
    Prices are NOT typed here: they are read from src/data/services.ts.
 ------------------------------------------------------------------- */
 export const heroPromo = {
-  approved: false,
   /** Bookio service ids from services.ts */
   lipsServiceId: "pery-05", // Modelácia pier 0,5 ml — 89 €
   botoxServiceId: "botox-2-oblasti", // Botulotoxín 2 oblasti — 150 €
@@ -38,7 +23,6 @@ export type CampaignFrequency = "session" | "always";
 export const campaign = {
   id: "vianoce-2026-botulotoxin-3za2",
   enabled: true,
-  approved: false,
   /** Accessible name of the dialog (Slovak). */
   title: "Vianočná akcia",
   /** Accessible equivalent of the text inside the artwork (Slovak). */
@@ -64,5 +48,5 @@ export const campaign = {
 } as const;
 
 export function isCampaignActive(now = Date.now()) {
-  return campaign.enabled && isPublishable(campaign) && now < Date.parse(campaign.endsAt);
+  return campaign.enabled && now < Date.parse(campaign.endsAt);
 }

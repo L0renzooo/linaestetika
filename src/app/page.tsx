@@ -11,8 +11,7 @@ import { FaceMap } from "@/components/treatments/FaceMap";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 
 /**
- * Homepage. Results and reviews are intentionally omitted until approved
- * before/after pairs and verified Bookio/Google reviews exist.
+ * Homepage. Results are intentionally omitted until approved before/after pairs exist.
  */
 export default function HomePage() {
   return (

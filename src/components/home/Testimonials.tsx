@@ -1,15 +1,14 @@
 import { testimonials } from "@/data/testimonials";
-import { isPublishable } from "@/config/promotions";
 import { treatmentHref } from "@/data/treatments";
 import { TestimonialRail, type TestimonialCard } from "./TestimonialRail";
 
 /**
  * Homepage testimonials (server component).
- * Filters to publishable items HERE, so only those reach the client bundle.
- * Renders nothing when there is no approved testimonial.
+ * Maps to the public fields HERE, so internal notes never reach the client bundle.
+ * Renders nothing when the list is empty.
  */
 export function Testimonials() {
-  const items: TestimonialCard[] = testimonials.filter(isPublishable).map((t) => ({
+  const items: TestimonialCard[] = testimonials.map((t) => ({
     id: t.id,
     quote: t.quote,
     attribution: t.attribution,

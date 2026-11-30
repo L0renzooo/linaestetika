@@ -9,11 +9,9 @@ import type { TreatmentSlug } from "./services";
  * - One conversation = one testimonial.
  * - No medical-effect claims (e.g. headache / migraine statements are excluded).
  * - `quote` contains light editorial adjustments (diacritics, capitalisation, emoji removed,
- *   redacted names removed) — described in `edits`. These need the client's approval
- *   together with the publication consent.
- * - `approved: false` → shown only in local development (`next dev`), never in the
- *   production build. Import this module ONLY from server components (see
- *   components/home/Testimonials.tsx), so unapproved quotes are never shipped to the browser.
+ *   redacted names removed) — described in `edits`.
+ * - Import this module ONLY from server components (see components/home/Testimonials.tsx),
+ *   so the internal `source` / `edits` notes are never shipped to the browser.
  * - Original screenshots are kept OUT of the project (not in /public, not in git).
  */
 export type Testimonial = {
@@ -28,8 +26,6 @@ export type Testimonial = {
   source: string;
   /** Internal: editorial changes vs. the original wording. */
   edits: string;
-  /** Internal: client consent + wording approved. */
-  approved: boolean;
 };
 
 export const testimonials: Testimonial[] = [
@@ -39,7 +35,6 @@ export const testimonials: Testimonial[] = [
     attribution: "Klientka LINA ESTETIKA",
     source: "recenzie (4) — WhatsApp message, 19:02",
     edits: "Capitalised first word, redacted name and emoji removed, space before „!“ removed; excerpt ends before „Úžasná lekárka, odborníčka a žena!“ (the practitioner's title is not confirmed for publication).",
-    approved: false,
   },
   {
     id: "vsetci-mi-ich-chvalia",
@@ -48,7 +43,6 @@ export const testimonials: Testimonial[] = [
     treatment: { slug: "pery", label: "Modelácia pier" },
     source: "recenzie (2) — message about lips",
     edits: "Excerpt starts after „brutalne mam tie pery“; capitalised „Všetci“, emoji removed, final period added.",
-    approved: false,
   },
   {
     id: "vyzeram-mladsie",
@@ -57,7 +51,6 @@ export const testimonials: Testimonial[] = [
     treatment: { slug: "botulotoxin", label: "Mimické vrásky" },
     source: "recenzie (1) — WhatsApp conversation, 15:17 + 15:20 (one client)",
     edits: "Diacritics added (hovorí, že vyzerám), „5r“ → „5 rokov“, comma added. Statements about headaches/migraine deliberately excluded (no medical-effect claims).",
-    approved: false,
   },
   {
     id: "super-a-krasne",
@@ -66,6 +59,5 @@ export const testimonials: Testimonial[] = [
     treatment: { slug: "pery", label: "Modelácia pier" },
     source: "recenzie (3) — WhatsApp message, 12:03 (reply confirms lips)",
     edits: "Diacritics added (krásne, Ďakujem), final period added, emoji removed.",
-    approved: false,
   },
 ];
