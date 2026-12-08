@@ -215,7 +215,9 @@ export default async function TreatmentPage({ params }: { params: Promise<{ slug
             <div className="rounded-[24px] bg-white px-5 ring-1 ring-peach-line sm:px-8">
               <PriceList items={items} />
             </div>
+            {/* Temporarily disabled pricing disclaimer (same message as the PriceList flag).
             {t.priceNote && <p className="mt-3 px-1 text-[13px] text-peach-ink">{t.priceNote}</p>}
+            */}
           </Reveal>
         </div>
       </section>

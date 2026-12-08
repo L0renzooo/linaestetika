@@ -78,8 +78,12 @@ export const services: Service[] = [
   { ...v, id: "ha-nazolabialne-160", sourceName: "Výplň nazolabiálnych vrások kyselinou hyalurónovou (20min.)", name: "Výplň nazolabiálnych vrások", category: "Modelácia tváre kyselinou hyalurónovou", treatment: "kyselina-hyaluronova", price: 160, durationMinutes: 20, flag: "Konečnú cenu vám potvrdíme pred ošetrením." },
 
   // Pery
-  { ...v, id: "pery-05", sourceName: "Modelácia pier kyselinou hyalurónovou 0,5ml (30min.)", name: "Modelácia pier 0,5 ml", category: "Pery", treatment: "pery", price: 89, durationMinutes: 30 },
-  { ...v, id: "pery-1", sourceName: "Modelácia pier kyselinou hyalurónovou 1 ml (30min.)", name: "Modelácia pier 1 ml", category: "Pery", treatment: "pery", price: 150, durationMinutes: 30 },
+  { ...v, id: "pery-05", sourceName: "Modelácia pier kyselinou hyalurónovou 0,5ml (30min.)", name: "Modelácia pier 0,5 ml", category: "Pery", treatment: "pery", price: 100, durationMinutes: 30 },
+  // pery-07 / pery-12: added 2026-12-08 from the clinic's price update (name = client-supplied).
+  // durationMinutes reuses the 30 min of the other lip services — TO CONFIRM with the clinic.
+  { ...v, id: "pery-07", sourceName: "Modelácia pier 0,7 ml", name: "Modelácia pier 0,7 ml", category: "Pery", treatment: "pery", price: 150, durationMinutes: 30, verifiedAt: "2026-12-08" },
+  { ...v, id: "pery-1", sourceName: "Modelácia pier kyselinou hyalurónovou 1 ml (30min.)", name: "Modelácia pier 1 ml", category: "Pery", treatment: "pery", price: 180, durationMinutes: 30 },
+  { ...v, id: "pery-12", sourceName: "Modelácia pier 1,2 ml", name: "Modelácia pier 1,2 ml", category: "Pery", treatment: "pery", price: 200, durationMinutes: 30, verifiedAt: "2026-12-08" },
 
   // Polynukleotidy
   { ...v, id: "pn-cela-tvar", sourceName: "Polynukleotidy - celá tvár 2ml (30min.)", name: "Polynukleotidy — celá tvár 2 ml", category: "Polynukleotidy (lososie spermie)", treatment: "polynukleotidy", price: 180, durationMinutes: 30 },

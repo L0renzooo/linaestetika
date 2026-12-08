@@ -430,7 +430,7 @@ export const zones: Zone[] = [
     description: "Modelácia pier alebo hydratácia bez zväčšenia objemu.",
     x: 50,
     y: 69,
-    serviceIds: ["pery-05", "pery-1", "ha-hydratacia-pier"],
+    serviceIds: ["pery-05", "pery-07", "pery-1", "pery-12", "ha-hydratacia-pier"],
   },
   {
     id: "brada",

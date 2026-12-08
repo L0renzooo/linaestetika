@@ -9,10 +9,13 @@ export function PriceList({ items, className, showDuration = true, compact = fal
         <li key={s.id} className={cn("flex items-baseline gap-4", compact ? "py-3" : "py-4")}>
           <span className="min-w-0 flex-1">
             <span className="block text-[15px] leading-snug font-medium break-words hyphens-auto">{s.name}</span>
-            {(showDuration || s.flag) && (
+            {/* To restore the pricing disclaimer: change the condition back to (showDuration || s.flag) and uncomment below. */}
+            {showDuration && (
               <span className="mt-0.5 block text-[13px] text-muted">
                 {showDuration && <>Termín {formatDuration(s.durationMinutes)}</>}
+                {/* Temporarily disabled pricing disclaimer.
                 {s.flag && <span className="ml-0 block text-[12px] text-peach-ink sm:ml-0">* {s.flag}</span>}
+                */}
               </span>
             )}
           </span>
