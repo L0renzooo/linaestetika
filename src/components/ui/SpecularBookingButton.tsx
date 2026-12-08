@@ -30,7 +30,7 @@ export function SpecularBookingButton({ className }: { className?: string }) {
       className={`h-12 !px-6 !text-sm hover:brightness-[0.97] ${className ?? ""}`}
     >
       {siteConfig.bookingLabel}
-      <span className="sr-only"> (rezervačný systém Bookio, otvorí sa v novom okne)</span>
+      <span className="sr-only"> (online rezervačný systém, otvorí sa v novom okne)</span>
       <ArrowUpRightIcon className="size-4" />
     </SpecularButton>
   );

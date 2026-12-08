@@ -17,24 +17,24 @@ npm run typecheck
 | `/` | Hero (SpecularButton CTA), treatment ticker, interactive face map, category cards, LINA Signature (CardSwap), approach, pricing preview, contact |
 | `/osetrenia` | Catalogue — category filter + search (`?kategoria=` / `?oblast=` supported) |
 | `/osetrenia/[slug]` | 8 detail pages (static): botulotoxin, nadmerne-potenie, kyselina-hyaluronova, pery, biorevitalizacia, polynukleotidy, profhilo, sculptra |
-| `/cennik` | Full price list grouped by Bookio category |
+| `/cennik` | Full price list grouped by service category |
 | `/damy`, `/pani` | Audience intros + area filter (shared treatment data) |
 | `/kontakt` | Contact, booking, booking FAQ |
 | `/vysledky` | Results policy; gallery renders only when approved entries exist in `src/data/results.ts` |
 
 ## Single sources of truth
 
-- `src/config/site.ts` — Bookio URL, address, hours, phone.
-- `src/data/services.ts` — **the only place prices exist** (23 Bookio services, verified 2026-11-24). Used by the homepage preview, cards, detail pages, face map and `/cennik`.
+- `src/config/site.ts` — booking URL (`siteConfig.bookingUrl`), address, hours, phone.
+- `src/data/services.ts` — **the only place prices exist** (23 services, verified 2026-11-24). Used by the homepage preview, cards, detail pages, face map and `/cennik`.
 - `src/data/treatments.ts` — treatment page content, categories, area tags, face-map zones.
 - `src/data/signature.ts` — LINA Signature editorial pathways (no prices).
-- `docs/bookio-service-audit.md` — Bookio audit, discrepancies, open questions.
+- `docs/service-price-audit.md` — price audit from 2026-11-24 (historical, former booking system), discrepancies, open questions.
 
 To update a price: change it in `services.ts` (and the audit date). Nothing else needs touching.
 
 ## Booking
 
-All "Rezervovať termín" buttons open `https://services.bookio.com/linaestetika/widget?lang=sk` in a new tab. Bookio has no documented service-specific links, so none are constructed. Iframe embedding loads but adds its own scrollbar and cookie banner, so it's not used.
+All "Rezervovať termín" buttons (header, mobile menu, hero, CTA bands, footer, price list, campaign pop-up) open `https://myturn.sk/r/lina-estetika` (MyTurn) in a new tab. The URL is set once in `src/config/site.ts` → `siteConfig.bookingUrl`; changing the booking system means changing only that value. No service-specific deep links or embeds are used.
 
 ## React Bits (vendored in `src/components/reactbits/`, MIT + Commons Clause)
 
@@ -67,7 +67,7 @@ was chosen as one set (light warm skin tones, neutral light backgrounds). Hero: 
 
 ## Open items (see handoff)
 
-Domain (`siteConfig.url`), Bookio discrepancies D1–D11, phone publication consent, reviews source, approved results, client approval of all treatment copy, font licence (files in `/public/fonts`), own photography.
+Domain (`siteConfig.url`), re-check of prices against MyTurn, service discrepancies D1–D11, phone publication consent, reviews source, approved results, client approval of all treatment copy, font licence (files in `/public/fonts`), own photography.
 
 ## Promotions & testimonials (iteration 4)
 

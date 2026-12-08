@@ -2,7 +2,7 @@ import type { TreatmentSlug } from "./services";
 
 /**
  * Client testimonials — excerpts from real messages sent to LINA ESTETIKA
- * (private messages, NOT Google/Bookio reviews; never label them as such).
+ * (private messages, NOT Google or booking-system reviews; never label them as such).
  *
  * Rules
  * - Only genuine messages. No invented names, initials, ratings or counts.

@@ -1,18 +1,18 @@
 /**
- * Bookio-verified service catalogue — the ONLY source of prices on the website.
+ * Verified service catalogue — the ONLY source of prices on the website.
  *
- * Source: https://services.bookio.com/linaestetika/widget?lang=sk (public widget)
- * Verified: 2026-11-24 — see docs/bookio-service-audit.md
+ * Verified: 2026-11-24 against the clinic's former online booking system —
+ * see docs/service-price-audit.md. Re-check against the current booking page
+ * (siteConfig.bookingUrl) whenever prices change, then update PRICES_VERIFIED_AT.
  *
- * `bookioName` is the exact text shown in Bookio (incl. its typos).
+ * `sourceName` is the exact service name as listed in the booking system (incl. its typos).
  * `name` is the corrected display name used on the website.
- * Never add a price here that is not visible in Bookio.
+ * Never add a price here that is not confirmed by the clinic's official price list.
  */
 
-export const BOOKIO_VERIFIED_AT = "2026-11-24";
-export const BOOKIO_SOURCE = "https://services.bookio.com/linaestetika/widget?lang=sk";
+export const PRICES_VERIFIED_AT = "2026-11-24";
 
-export type BookioCategory =
+export type ServiceCategory =
   | "Bioremodelácia tváre"
   | "Botulotoxín"
   | "Modelácia tváre kyselinou hyalurónovou"
@@ -23,14 +23,14 @@ export type BookioCategory =
 
 export type Service = {
   id: string;
-  bookioName: string;
+  sourceName: string;
   name: string;
-  bookioCategory: BookioCategory;
+  category: ServiceCategory;
   /** Treatment page this service belongs to. */
   treatment: TreatmentSlug;
   price: number;
   currency: "EUR";
-  /** "od" = Bookio shows a starting price. */
+  /** "od" = starting price. */
   qualifier?: "od";
   durationMinutes: number;
   /** Short neutral note shown under the name (optional). */
@@ -53,45 +53,45 @@ export type TreatmentSlug =
   | "profhilo"
   | "sculptra";
 
-const v = { currency: "EUR" as const, verified: true as const, verifiedAt: BOOKIO_VERIFIED_AT };
+const v = { currency: "EUR" as const, verified: true as const, verifiedAt: PRICES_VERIFIED_AT };
 
 export const services: Service[] = [
   // Bioremodelácia tváre
-  { ...v, id: "biorevitalizacia-ocne-okolie", bookioName: "Biorevitalizácia očného okolia (20min.)", name: "Biorevitalizácia očného okolia", bookioCategory: "Bioremodelácia tváre", treatment: "biorevitalizacia", price: 160, qualifier: "od", durationMinutes: 20 },
-  { ...v, id: "biorevitalizacia-cela-tvar", bookioName: "Hĺbková biorevitálizácia celej tváre 2,5ml (30min.)", name: "Hĺbková biorevitalizácia celej tváre 2,5 ml", bookioCategory: "Bioremodelácia tváre", treatment: "biorevitalizacia", price: 180, durationMinutes: 30 },
+  { ...v, id: "biorevitalizacia-ocne-okolie", sourceName: "Biorevitalizácia očného okolia (20min.)", name: "Biorevitalizácia očného okolia", category: "Bioremodelácia tváre", treatment: "biorevitalizacia", price: 160, qualifier: "od", durationMinutes: 20 },
+  { ...v, id: "biorevitalizacia-cela-tvar", sourceName: "Hĺbková biorevitálizácia celej tváre 2,5ml (30min.)", name: "Hĺbková biorevitalizácia celej tváre 2,5 ml", category: "Bioremodelácia tváre", treatment: "biorevitalizacia", price: 180, durationMinutes: 30 },
 
   // Botulotoxín
-  { ...v, id: "botox-1-oblast", bookioName: "Botulotoxín 1 oblasť (10min.)", name: "Botulotoxín — 1 oblasť", bookioCategory: "Botulotoxín", treatment: "botulotoxin", price: 90, durationMinutes: 10 },
-  { ...v, id: "botox-2-oblasti", bookioName: "Botulotoxín 2 oblasti (20min.)", name: "Botulotoxín — 2 oblasti", bookioCategory: "Botulotoxín", treatment: "botulotoxin", price: 150, durationMinutes: 20 },
-  { ...v, id: "botox-3-oblasti", bookioName: "Botulotoxín 3 oblasti (20min.)", name: "Botulotoxín — 3 oblasti", bookioCategory: "Botulotoxín", treatment: "botulotoxin", price: 200, durationMinutes: 20 },
-  { ...v, id: "botox-male-oblasti", bookioName: "Botulotoxín malé oblasti (10min.)", name: "Botulotoxín — malé oblasti", bookioCategory: "Botulotoxín", treatment: "botulotoxin", price: 45, durationMinutes: 10 },
-  { ...v, id: "botox-brada", bookioName: "Botulotoxín ošetrenie brady (10min.)", name: "Botulotoxín — ošetrenie brady", bookioCategory: "Botulotoxín", treatment: "botulotoxin", price: 160, durationMinutes: 10 },
-  { ...v, id: "potenie", bookioName: "Ošetrenie nadmerného potenia (30min.)", name: "Ošetrenie nadmerného potenia", bookioCategory: "Botulotoxín", treatment: "nadmerne-potenie", price: 280, durationMinutes: 30 },
+  { ...v, id: "botox-1-oblast", sourceName: "Botulotoxín 1 oblasť (10min.)", name: "Botulotoxín — 1 oblasť", category: "Botulotoxín", treatment: "botulotoxin", price: 90, durationMinutes: 10 },
+  { ...v, id: "botox-2-oblasti", sourceName: "Botulotoxín 2 oblasti (20min.)", name: "Botulotoxín — 2 oblasti", category: "Botulotoxín", treatment: "botulotoxin", price: 150, durationMinutes: 20 },
+  { ...v, id: "botox-3-oblasti", sourceName: "Botulotoxín 3 oblasti (20min.)", name: "Botulotoxín — 3 oblasti", category: "Botulotoxín", treatment: "botulotoxin", price: 200, durationMinutes: 20 },
+  { ...v, id: "botox-male-oblasti", sourceName: "Botulotoxín malé oblasti (10min.)", name: "Botulotoxín — malé oblasti", category: "Botulotoxín", treatment: "botulotoxin", price: 45, durationMinutes: 10 },
+  { ...v, id: "botox-brada", sourceName: "Botulotoxín ošetrenie brady (10min.)", name: "Botulotoxín — ošetrenie brady", category: "Botulotoxín", treatment: "botulotoxin", price: 160, durationMinutes: 10 },
+  { ...v, id: "potenie", sourceName: "Ošetrenie nadmerného potenia (30min.)", name: "Ošetrenie nadmerného potenia", category: "Botulotoxín", treatment: "nadmerne-potenie", price: 280, durationMinutes: 30 },
 
   // Modelácia tváre kyselinou hyalurónovou
-  { ...v, id: "ha-hydratacia-pier", bookioName: "Hydratácia pier a ústeho okolia bez zväčšenia objemu pier (20min.)", name: "Hydratácia pier a ústneho okolia bez zväčšenia objemu", bookioCategory: "Modelácia tváre kyselinou hyalurónovou", treatment: "kyselina-hyaluronova", price: 130, durationMinutes: 20 },
-  { ...v, id: "ha-brada", bookioName: "Modelácia brady kyselinou hyalurónovou (20min.)", name: "Modelácia brady", bookioCategory: "Modelácia tváre kyselinou hyalurónovou", treatment: "kyselina-hyaluronova", price: 140, durationMinutes: 20 },
-  { ...v, id: "ha-lica", bookioName: "Modelácia líc kyselinou hyalurónovou (30min.)", name: "Modelácia líc", bookioCategory: "Modelácia tváre kyselinou hyalurónovou", treatment: "kyselina-hyaluronova", price: 189, durationMinutes: 30 },
-  { ...v, id: "ha-ocne-okolie", bookioName: "Modelácia očného okolia kyselinou hyalurónovou (20min.)", name: "Modelácia očného okolia", bookioCategory: "Modelácia tváre kyselinou hyalurónovou", treatment: "kyselina-hyaluronova", price: 220, durationMinutes: 20 },
-  { ...v, id: "ha-rozpustenie", bookioName: "Rozpustenie kyseliny hyalurónovej (20min.)", name: "Rozpustenie kyseliny hyalurónovej", bookioCategory: "Modelácia tváre kyselinou hyalurónovou", treatment: "kyselina-hyaluronova", price: 65, durationMinutes: 20, notStartingPrice: true },
-  { ...v, id: "ha-nazolabialne-od-170", bookioName: "Výplň nazolabiálnych vrások kyselinou hyalurónovou (20min.)", name: "Výplň nazolabiálnych vrások", bookioCategory: "Modelácia tváre kyselinou hyalurónovou", treatment: "kyselina-hyaluronova", price: 170, qualifier: "od", durationMinutes: 20, flag: "Konečnú cenu vám potvrdíme pred ošetrením." },
-  { ...v, id: "ha-nazolabialne-160", bookioName: "Výplň nazolabiálnych vrások kyselinou hyalurónovou (20min.)", name: "Výplň nazolabiálnych vrások", bookioCategory: "Modelácia tváre kyselinou hyalurónovou", treatment: "kyselina-hyaluronova", price: 160, durationMinutes: 20, flag: "Konečnú cenu vám potvrdíme pred ošetrením." },
+  { ...v, id: "ha-hydratacia-pier", sourceName: "Hydratácia pier a ústeho okolia bez zväčšenia objemu pier (20min.)", name: "Hydratácia pier a ústneho okolia bez zväčšenia objemu", category: "Modelácia tváre kyselinou hyalurónovou", treatment: "kyselina-hyaluronova", price: 130, durationMinutes: 20 },
+  { ...v, id: "ha-brada", sourceName: "Modelácia brady kyselinou hyalurónovou (20min.)", name: "Modelácia brady", category: "Modelácia tváre kyselinou hyalurónovou", treatment: "kyselina-hyaluronova", price: 140, durationMinutes: 20 },
+  { ...v, id: "ha-lica", sourceName: "Modelácia líc kyselinou hyalurónovou (30min.)", name: "Modelácia líc", category: "Modelácia tváre kyselinou hyalurónovou", treatment: "kyselina-hyaluronova", price: 189, durationMinutes: 30 },
+  { ...v, id: "ha-ocne-okolie", sourceName: "Modelácia očného okolia kyselinou hyalurónovou (20min.)", name: "Modelácia očného okolia", category: "Modelácia tváre kyselinou hyalurónovou", treatment: "kyselina-hyaluronova", price: 220, durationMinutes: 20 },
+  { ...v, id: "ha-rozpustenie", sourceName: "Rozpustenie kyseliny hyalurónovej (20min.)", name: "Rozpustenie kyseliny hyalurónovej", category: "Modelácia tváre kyselinou hyalurónovou", treatment: "kyselina-hyaluronova", price: 65, durationMinutes: 20, notStartingPrice: true },
+  { ...v, id: "ha-nazolabialne-od-170", sourceName: "Výplň nazolabiálnych vrások kyselinou hyalurónovou (20min.)", name: "Výplň nazolabiálnych vrások", category: "Modelácia tváre kyselinou hyalurónovou", treatment: "kyselina-hyaluronova", price: 170, qualifier: "od", durationMinutes: 20, flag: "Konečnú cenu vám potvrdíme pred ošetrením." },
+  { ...v, id: "ha-nazolabialne-160", sourceName: "Výplň nazolabiálnych vrások kyselinou hyalurónovou (20min.)", name: "Výplň nazolabiálnych vrások", category: "Modelácia tváre kyselinou hyalurónovou", treatment: "kyselina-hyaluronova", price: 160, durationMinutes: 20, flag: "Konečnú cenu vám potvrdíme pred ošetrením." },
 
   // Pery
-  { ...v, id: "pery-05", bookioName: "Modelácia pier kyselinou hyalurónovou 0,5ml (30min.)", name: "Modelácia pier 0,5 ml", bookioCategory: "Pery", treatment: "pery", price: 89, durationMinutes: 30 },
-  { ...v, id: "pery-1", bookioName: "Modelácia pier kyselinou hyalurónovou 1 ml (30min.)", name: "Modelácia pier 1 ml", bookioCategory: "Pery", treatment: "pery", price: 150, durationMinutes: 30 },
+  { ...v, id: "pery-05", sourceName: "Modelácia pier kyselinou hyalurónovou 0,5ml (30min.)", name: "Modelácia pier 0,5 ml", category: "Pery", treatment: "pery", price: 89, durationMinutes: 30 },
+  { ...v, id: "pery-1", sourceName: "Modelácia pier kyselinou hyalurónovou 1 ml (30min.)", name: "Modelácia pier 1 ml", category: "Pery", treatment: "pery", price: 150, durationMinutes: 30 },
 
   // Polynukleotidy
-  { ...v, id: "pn-cela-tvar", bookioName: "Polynukleotidy - celá tvár 2ml (30min.)", name: "Polynukleotidy — celá tvár 2 ml", bookioCategory: "Polynukleotidy (lososie spermie)", treatment: "polynukleotidy", price: 180, durationMinutes: 30 },
-  { ...v, id: "pn-ocne-okolie", bookioName: "Polynukleotidy - očné okolie (20min.)", name: "Polynukleotidy — očné okolie", bookioCategory: "Polynukleotidy (lososie spermie)", treatment: "polynukleotidy", price: 180, durationMinutes: 20 },
+  { ...v, id: "pn-cela-tvar", sourceName: "Polynukleotidy - celá tvár 2ml (30min.)", name: "Polynukleotidy — celá tvár 2 ml", category: "Polynukleotidy (lososie spermie)", treatment: "polynukleotidy", price: 180, durationMinutes: 30 },
+  { ...v, id: "pn-ocne-okolie", sourceName: "Polynukleotidy - očné okolie (20min.)", name: "Polynukleotidy — očné okolie", category: "Polynukleotidy (lososie spermie)", treatment: "polynukleotidy", price: 180, durationMinutes: 20 },
 
   // Profhilo
-  { ...v, id: "profhilo-2ml", bookioName: "Profhilo 2 ml (20min.)", name: "Profhilo 2 ml", bookioCategory: "Profhilo - Bioremodelácia", treatment: "profhilo", price: 220, durationMinutes: 20 },
-  { ...v, id: "profhilo-structura", bookioName: "Profhilo Structura 2ml (20min.)", name: "Profhilo Structura 2 ml", bookioCategory: "Profhilo - Bioremodelácia", treatment: "profhilo", price: 280, durationMinutes: 20 },
-  { ...v, id: "profhilo-ruky", bookioName: "Profhilo - ošetrenie rúk (30min.)", name: "Profhilo — ošetrenie rúk", bookioCategory: "Profhilo - Bioremodelácia", treatment: "profhilo", price: 190, durationMinutes: 30 },
+  { ...v, id: "profhilo-2ml", sourceName: "Profhilo 2 ml (20min.)", name: "Profhilo 2 ml", category: "Profhilo - Bioremodelácia", treatment: "profhilo", price: 220, durationMinutes: 20 },
+  { ...v, id: "profhilo-structura", sourceName: "Profhilo Structura 2ml (20min.)", name: "Profhilo Structura 2 ml", category: "Profhilo - Bioremodelácia", treatment: "profhilo", price: 280, durationMinutes: 20 },
+  { ...v, id: "profhilo-ruky", sourceName: "Profhilo - ošetrenie rúk (30min.)", name: "Profhilo — ošetrenie rúk", category: "Profhilo - Bioremodelácia", treatment: "profhilo", price: 190, durationMinutes: 30 },
 
   // Sculptra
-  { ...v, id: "sculptra", bookioName: "Sculptra (1h)", name: "Sculptra", bookioCategory: "Sculptra - nechirurgický lifting", treatment: "sculptra", price: 550, durationMinutes: 60 },
+  { ...v, id: "sculptra", sourceName: "Sculptra (1h)", name: "Sculptra", category: "Sculptra - nechirurgický lifting", treatment: "sculptra", price: 550, durationMinutes: 60 },
 ];
 
 /* ------------------------------------------------------------------ */

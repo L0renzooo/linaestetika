@@ -13,7 +13,7 @@ import { cn } from "@/lib/cn";
 
 /**
  * Interactive treatment-area map (original LINA design).
- * Pins exist ONLY for zones that match named Bookio services.
+ * Pins exist ONLY for zones that match named services in services.ts.
  * Services without a fixed facial zone (botulotoxín 1–3 oblasti, ruky,
  * potenie) are listed beside the map instead of being placed on it.
  *

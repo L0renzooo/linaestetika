@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { pageMetadata } from "@/lib/metadata";
-import { BOOKIO_VERIFIED_AT, services, type BookioCategory } from "@/data/services";
+import { PRICES_VERIFIED_AT, services, type ServiceCategory } from "@/data/services";
 import { getTreatment, treatmentHref } from "@/data/treatments";
 import { PageHero } from "@/components/layout/PageHero";
 import { Reveal } from "@/components/motion/Reveal";
@@ -16,8 +16,8 @@ export const metadata = pageMetadata({
   path: "/cennik",
 });
 
-/** Display names for Bookio categories (Bookio's own names are kept in services.ts). */
-const groups: { category: BookioCategory; label: string; anchor: string }[] = [
+/** Display names for service categories (the booking system's own names are kept in services.ts). */
+const groups: { category: ServiceCategory; label: string; anchor: string }[] = [
   { category: "Botulotoxín", label: "Botulotoxín", anchor: "botulotoxin" },
   { category: "Modelácia tváre kyselinou hyalurónovou", label: "Modelácia tváre kyselinou hyalurónovou", anchor: "kyselina-hyaluronova" },
   { category: "Pery", label: "Pery", anchor: "pery" },
@@ -28,7 +28,7 @@ const groups: { category: BookioCategory; label: string; anchor: string }[] = [
 ];
 
 export default function PricingPage() {
-  const checked = new Date(BOOKIO_VERIFIED_AT).toLocaleDateString("sk-SK", { day: "numeric", month: "long", year: "numeric" });
+  const checked = new Date(PRICES_VERIFIED_AT).toLocaleDateString("sk-SK", { day: "numeric", month: "long", year: "numeric" });
   return (
     <>
       <PageHero
@@ -60,7 +60,7 @@ export default function PricingPage() {
 
           <div className="min-w-0 space-y-4 sm:space-y-6 lg:col-span-9">
             {groups.map((g) => {
-              const items = services.filter((s) => s.bookioCategory === g.category);
+              const items = services.filter((s) => s.category === g.category);
               const slugs = [...new Set(items.map((s) => s.treatment))];
               return (
                 <Reveal key={g.anchor} as="section" id={g.anchor} aria-labelledby={`${g.anchor}-h`} className="scroll-mt-[calc(var(--header-h)+1rem)] rounded-[22px] bg-white px-4 pt-5 pb-2 ring-1 ring-line sm:p-8">

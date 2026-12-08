@@ -21,6 +21,11 @@ const principles = [
     title: "Kvalita pokožky",
     text: "Zameriavame sa na zdravý, svieži vzhľad pokožky a dlhodobú starostlivosť o ňu.",
   },
+  {
+    number: "04",
+    title: "Medicínska odbornosť",
+    text: "Každé estetické ošetrenie je vykonávané kvalifikovaným lekárom s dôrazom na bezpečnosť, precíznosť a prirodzené výsledky.",
+  },
 ];
 
 export function Approach() {

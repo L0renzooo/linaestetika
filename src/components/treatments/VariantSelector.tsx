@@ -9,7 +9,7 @@ import { cn } from "@/lib/cn";
 
 /**
  * Variant selector built on React Bits' AnimatedList (listbox with keyboard
- * navigation). Selecting a Bookio variant updates the detail panel.
+ * navigation). Selecting a service variant updates the detail panel.
  */
 export function VariantSelector({ items, title }: { items: Service[]; title: string }) {
   const [index, setIndex] = useState(0);

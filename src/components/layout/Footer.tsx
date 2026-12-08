@@ -21,7 +21,7 @@ export function Footer() {
             className="mt-6 inline-flex h-10 items-center rounded-full bg-primary px-5 text-[13px] font-medium text-white transition-colors hover:bg-primary-hover"
           >
             {siteConfig.bookingLabel}
-            <span className="sr-only"> (Bookio, otvorí sa v novom okne)</span>
+            <span className="sr-only"> (online rezervačný systém, otvorí sa v novom okne)</span>
           </a>
         </div>
 

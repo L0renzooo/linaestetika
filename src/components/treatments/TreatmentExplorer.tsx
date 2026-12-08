@@ -17,7 +17,7 @@ const normalize = (s: string) => s.normalize("NFD").replace(/\p{Diacritic}/gu, "
 
 /**
  * Catalogue explorer used on /osetrenia, /damy and /pani.
- * One data source (treatments + Bookio services); filter by category or area, plus text search.
+ * One data source (treatments + verified services); filter by category or area, plus text search.
  */
 export function TreatmentExplorer({ mode = "category", withSearch = true }: { mode?: "category" | "area"; withSearch?: boolean }) {
   const [filter, setFilter] = useState<Filter>({ kind: "all" });

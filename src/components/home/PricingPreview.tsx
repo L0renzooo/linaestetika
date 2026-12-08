@@ -1,18 +1,18 @@
 import Link from "next/link";
 import { getService } from "@/data/services";
-import { BOOKIO_VERIFIED_AT } from "@/data/services";
+import { PRICES_VERIFIED_AT } from "@/data/services";
 import { Reveal } from "@/components/motion/Reveal";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { PriceList } from "@/components/ui/PriceList";
 import { buttonClass } from "@/components/ui/buttonStyles";
 import { ArrowIcon } from "@/components/ui/icons";
 
-/** Six representative Bookio services — prices come only from services.ts. */
+/** Six representative services — prices come only from services.ts. */
 const previewIds = ["botox-1-oblast", "pery-05", "ha-hydratacia-pier", "pn-cela-tvar", "profhilo-2ml", "sculptra"];
 
 export function PricingPreview() {
   const items = previewIds.map(getService);
-  const checked = new Date(BOOKIO_VERIFIED_AT).toLocaleDateString("sk-SK", { day: "numeric", month: "numeric", year: "numeric" });
+  const checked = new Date(PRICES_VERIFIED_AT).toLocaleDateString("sk-SK", { day: "numeric", month: "numeric", year: "numeric" });
   return (
     <section aria-labelledby="cennik-preview-title" className="section-y">
       <div className="container-site">

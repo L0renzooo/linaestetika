@@ -25,6 +25,6 @@ export type ResultEntry = {
 
 export const results: ResultEntry[] = [];
 
-/** Verified reviews (Bookio/Google) — empty until a public, verifiable source is provided. */
+/** Verified reviews (e.g. Google) — empty until a public, verifiable source is provided. */
 export type Review = { author: string; text: string; source: string; url: string; date: string };
 export const reviews: Review[] = [];

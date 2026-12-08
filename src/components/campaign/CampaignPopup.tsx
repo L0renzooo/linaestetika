@@ -138,7 +138,7 @@ export function CampaignPopup() {
                 target="_blank"
                 rel="noopener"
                 onClick={() => window.setTimeout(close, 50)}
-                aria-label={`${campaign.title} – rezervovať termín (rezervačný systém Bookio, otvorí sa v novom okne)`}
+                aria-label={`${campaign.title} – rezervovať termín (online rezervačný systém, otvorí sa v novom okne)`}
                 className="block overflow-hidden rounded-[20px] shadow-[0_40px_90px_-30px_rgb(36_36_36/0.6)] ring-1 ring-white/20 transition-transform duration-500 ease-[var(--ease-out-expo)] hover:scale-[1.008] focus-visible:outline-offset-4"
               >
                 <picture>

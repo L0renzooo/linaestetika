@@ -11,12 +11,12 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 
 export const metadata = pageMetadata({
   title: "Kontakt",
-  description: "LINA ESTETIKA, Námestie 1. mája 20/1, Senec. Rezervácie online cez Bookio, otvorené pondelok – sobota podľa objednávok.",
+  description: "LINA ESTETIKA, Námestie 1. mája 20/1, Senec. Online rezervácia termínov, otvorené pondelok – sobota podľa objednávok.",
   path: "/kontakt",
 });
 
 const bookingFaq = [
-  { q: "Ako si rezervujem termín?", a: "Kliknite na „Rezervovať termín“. Otvorí sa náš rezervačný systém Bookio, kde si vyberiete kategóriu, konkrétnu službu a voľný termín." },
+  { q: "Ako si rezervujem termín?", a: "Kliknite na „Rezervovať termín“. Otvorí sa náš online rezervačný systém, kde si vyberiete ošetrenie a voľný termín." },
   { q: "Kedy máte otvorené?", a: "Od pondelka do soboty podľa objednávok. Voľné termíny nájdete priamo v rezervačnom systéme." },
   { q: "Neviem, ktoré ošetrenie je pre mňa vhodné.", a: "To je úplne v poriadku. Vhodnosť a rozsah ošetrenia s vami vždy preberieme pred jeho začatím. S otázkami nám môžete aj zavolať." },
 ];

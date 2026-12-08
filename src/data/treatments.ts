@@ -3,7 +3,7 @@ import { services, startingPrice, type Service, type TreatmentSlug } from "./ser
 
 /* ------------------------------------------------------------------
    Treatment pages — editorial content built on top of the
-   Bookio-verified services in ./services.ts.
+   verified services in ./services.ts.
    Copy is deliberately conservative and should be approved by the
    client / responsible physician before launch.
 ------------------------------------------------------------------- */
@@ -50,7 +50,7 @@ export type Treatment = {
   module: "variants" | "face-map" | "body-areas" | "quality";
   /** Face-map zones to show (module "face-map"). */
   zones?: ZoneId[];
-  /** Body areas — client-provided, not Bookio (module "body-areas"). */
+  /** Body areas — client-provided, not a listed service (module "body-areas"). */
   bodyAreas?: { label: string; note: string }[];
   /** What the treatment is / is not (module "quality"). */
   focus?: { is: string[]; isNot: string[] };
@@ -375,7 +375,7 @@ export const treatments: Treatment[] = [
 ];
 
 /* ------------------------------------------------------------------
-   Face map — only zones that correspond to named Bookio services.
+   Face map — only zones that correspond to named services.
    Botulotoxín "1–3 oblasti" are intentionally NOT placed on the map.
 ------------------------------------------------------------------- */
 

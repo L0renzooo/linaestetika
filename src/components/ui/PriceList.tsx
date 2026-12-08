@@ -1,7 +1,7 @@
 import { formatDuration, formatPrice, type Service } from "@/data/services";
 import { cn } from "@/lib/cn";
 
-/** Verified Bookio price rows. Prices are never typed by hand — always from services.ts. */
+/** Verified price rows. Prices are never typed by hand — always from services.ts. */
 export function PriceList({ items, className, showDuration = true, compact = false }: { items: Service[]; className?: string; showDuration?: boolean; compact?: boolean }) {
   return (
     <ul className={cn("divide-y divide-line", className)}>

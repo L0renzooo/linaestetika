@@ -9,7 +9,7 @@ import { siteConfig } from "./site";
    Prices are NOT typed here: they are read from src/data/services.ts.
 ------------------------------------------------------------------- */
 export const heroPromo = {
-  /** Bookio service ids from services.ts */
+  /** Service ids from services.ts */
   lipsServiceId: "pery-05", // Modelácia pier 0,5 ml — 89 €
   botoxServiceId: "botox-2-oblasti", // Botulotoxín 2 oblasti — 150 €
 };

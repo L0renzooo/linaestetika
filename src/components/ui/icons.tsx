@@ -83,6 +83,15 @@ export function CloseIcon(props: IconProps) {
   );
 }
 
+/** Outline medical cross — medical expertise / performed by doctors. */
+export function MedicalCrossIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 20 20" aria-hidden="true" {...stroke} {...props}>
+      <path d="M7.75 3.5h4.5v4.25h4.25v4.5h-4.25v4.25h-4.5v-4.25H3.5v-4.5h4.25Z" />
+    </svg>
+  );
+}
+
 export function PinIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 20 20" aria-hidden="true" {...stroke} {...props}>

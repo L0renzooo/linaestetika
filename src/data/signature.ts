@@ -2,7 +2,7 @@ import { images, type SiteImage } from "./images";
 import type { TreatmentSlug } from "./services";
 
 /**
- * LINA SIGNATURE — editorial treatment pathways (not Bookio services).
+ * LINA SIGNATURE — editorial treatment pathways (not bookable services).
  * They have no own price; they point to related verified treatments.
  */
 export type SignatureConcept = {

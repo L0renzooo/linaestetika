@@ -1,4 +1,9 @@
-# Bookio service audit — LINA ESTETIKA
+# Service & price audit (2026-11-24) — LINA ESTETIKA
+
+> **Historical record.** This audit was carried out in the clinic's former booking system (Bookio),
+> which is no longer in use. Online booking now runs on MyTurn: https://myturn.sk/r/lina-estetika
+> (configured once in `src/config/site.ts` → `siteConfig.bookingUrl`). Prices on the website have
+> not yet been re-checked against MyTurn.
 
 - **Source:** https://services.bookio.com/linaestetika/widget?lang=sk (public reservation widget)
 - **Date checked:** 2026-11-24

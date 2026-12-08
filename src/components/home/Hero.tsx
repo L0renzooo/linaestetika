@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
 import { images } from "@/data/images";
-import { siteConfig } from "@/config/site";
 import { heroPromo } from "@/config/promotions";
 import { formatPrice, getService } from "@/data/services";
 import { gsap, motion, useGSAP } from "@/components/motion/gsap";
@@ -12,9 +11,9 @@ import { SplitText } from "@/components/motion/SplitText";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SpecularBookingButton } from "@/components/ui/SpecularBookingButton";
 import { buttonClass } from "@/components/ui/buttonStyles";
-import { ArrowIcon, CheckIcon, PinIcon } from "@/components/ui/icons";
+import { ArrowIcon, CheckIcon, MedicalCrossIcon } from "@/components/ui/icons";
 
-/** Price from the Bookio service data, with a non-breaking space before €. */
+/** Price from the verified service data, with a non-breaking space before €. */
 const promoPrice = (id: string) => formatPrice(getService(id)).replace(" €", " €");
 
 /**
@@ -107,15 +106,15 @@ export function Hero() {
               Prezrieť ošetrenia <ArrowIcon className="size-4" />
             </Link>
           </div>
-          <ul data-hero-item data-reveal="self" className="mt-8 grid gap-3 border-t border-peach-line pt-6 text-[13px] text-ink/75 sm:grid-cols-3 lg:mt-10">
-            <li className="flex items-center gap-2">
-              <CheckIcon className="size-4 text-primary" /> Individuálny prístup
+          <ul data-hero-item data-reveal="self" className="mt-8 grid gap-3 border-t border-peach-line pt-6 text-[13px] text-ink/75 sm:flex sm:flex-wrap sm:gap-x-5 lg:mt-10 xl:grid xl:grid-cols-[max-content_max-content_minmax(0,1fr)]">
+            <li className="flex items-start gap-2">
+              <CheckIcon className="mt-[3px] size-4 shrink-0 text-primary" /> Individuálny prístup
             </li>
-            <li className="flex items-center gap-2">
-              <CheckIcon className="size-4 text-primary" /> Pre dámy aj pánov
+            <li className="flex items-start gap-2">
+              <CheckIcon className="mt-[3px] size-4 shrink-0 text-primary" /> Pre dámy aj pánov
             </li>
-            <li className="flex items-center gap-2">
-              <PinIcon className="size-4 text-primary" /> {siteConfig.address.street}
+            <li className="flex items-start gap-2">
+              <MedicalCrossIcon className="mt-[3px] size-4 shrink-0 text-primary" /> Ošetrenia vykonávajú lekári
             </li>
           </ul>
         </div>
