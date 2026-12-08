@@ -8,6 +8,7 @@ import { brand } from "@/data/images";
 import { siteConfig } from "@/config/site";
 import { gsap, motion, useGSAP } from "@/components/motion/gsap";
 import { BookingButton } from "@/components/ui/BookingButton";
+import { SocialLinks } from "@/components/ui/SocialLinks";
 import { ArrowIcon, ChevronDownIcon } from "@/components/ui/icons";
 import { getLenis } from "@/lib/scroll";
 import { cn } from "@/lib/cn";
@@ -230,6 +231,10 @@ export function MobileMenu({
             </ul>
 
             <div className="mt-auto space-y-4 pt-10">
+              <div data-menu-foot className="flex items-center justify-between gap-4">
+                <p className="type-eyebrow text-peach-ink">Sledujte nás</p>
+                <SocialLinks variant="mobile" />
+              </div>
               <div data-menu-foot>
                 <BookingButton className="w-full" />
               </div>

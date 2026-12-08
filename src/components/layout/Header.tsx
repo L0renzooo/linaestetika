@@ -6,6 +6,7 @@ import { useCallback, useEffect, useId, useRef, useState, type FocusEvent as Rea
 import { mainNav, treatmentsNav } from "@/data/navigation";
 import { BookingButton } from "@/components/ui/BookingButton";
 import { Logo } from "@/components/ui/Logo";
+import { SocialLinks } from "@/components/ui/SocialLinks";
 import { MobileMenu } from "./MobileMenu";
 import { ArrowIcon, ChevronDownIcon } from "@/components/ui/icons";
 import { gsap, motion, useGSAP } from "@/components/motion/gsap";
@@ -174,6 +175,11 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
+          {/* Social links — desktop only; on smaller screens they live in the mobile menu. */}
+          <div className="hidden items-center lg:flex">
+            <SocialLinks variant="header" />
+            <span aria-hidden className="mr-1 ml-1 h-5 w-px bg-ink/15" />
+          </div>
           <BookingButton size="sm" withIcon={false} className="max-[379px]:px-4 max-[379px]:text-[12px]" />
           <button
             ref={toggleRef}

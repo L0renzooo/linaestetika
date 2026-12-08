@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import { avantGarde } from "@/lib/fonts";
-import { location, mapsListingUrl, siteConfig } from "@/config/site";
+import { location, mapsListingUrl, siteConfig, SOCIAL_LINKS } from "@/config/site";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
@@ -59,6 +59,7 @@ const jsonLd = {
   hasMap: mapsListingUrl,
   telephone: siteConfig.phone.display,
   areaServed: ["Senec", "Bratislavský kraj"],
+  sameAs: [SOCIAL_LINKS.instagram, SOCIAL_LINKS.facebook],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

@@ -3,6 +3,7 @@ import { fullAddress, mapsListingUrl, siteConfig } from "@/config/site";
 import { footerNav } from "@/data/navigation";
 import { treatmentHref, treatments } from "@/data/treatments";
 import { Logo } from "@/components/ui/Logo";
+import { SocialLinks } from "@/components/ui/SocialLinks";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -23,6 +24,8 @@ export function Footer() {
             {siteConfig.bookingLabel}
             <span className="sr-only"> (online rezervačný systém, otvorí sa v novom okne)</span>
           </a>
+          <p className="mt-8 text-[11px] font-semibold tracking-[0.14em] text-ink/60 uppercase">Sledujte nás</p>
+          <SocialLinks variant="footer" className="mt-3" />
         </div>
 
         <nav aria-label="Ošetrenia v pätičke" className="lg:col-span-3">

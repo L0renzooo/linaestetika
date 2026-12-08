@@ -23,7 +23,13 @@ export const siteConfig = {
   email: "", // not available yet
 } as const;
 
-export const fullAddress = `${siteConfig.address.street}, ${siteConfig.address.city}, ${siteConfig.address.country}`;
+/** Official social profiles — used by SocialLinks (header, mobile menu, footer) and JSON-LD `sameAs`. */
+export const SOCIAL_LINKS = {
+  instagram: "https://www.instagram.com/linaestetikask/",
+  facebook: "https://www.facebook.com/profile.php?id=61596638862342",
+} as const;
+
+export const fullAddress =`${siteConfig.address.street}, ${siteConfig.address.city}, ${siteConfig.address.country}`;
 
 /**
  * Business location — from the official Google Maps listing of LINA ESTETIKA

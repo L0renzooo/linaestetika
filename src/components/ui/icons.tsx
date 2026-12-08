@@ -83,6 +83,26 @@ export function CloseIcon(props: IconProps) {
   );
 }
 
+/** Instagram glyph (outline, matches the stroke icon set). */
+export function InstagramIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 20 20" aria-hidden="true" {...stroke} {...props}>
+      <rect x="2.75" y="2.75" width="14.5" height="14.5" rx="4.25" />
+      <circle cx="10" cy="10" r="3.4" />
+      <circle cx="14.4" cy="5.6" r="0.4" fill="currentColor" />
+    </svg>
+  );
+}
+
+/** Facebook "f" glyph (filled). */
+export function FacebookIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 20 20" aria-hidden="true" fill="currentColor" {...props}>
+      <path d="M11.3 18v-7.2h2.4l.38-2.8H11.3V6.25c0-.8.24-1.35 1.38-1.35h1.47V2.4a19.6 19.6 0 0 0-2.15-.11c-2.13 0-3.58 1.3-3.58 3.68V8H6.02v2.8h2.4V18Z" />
+    </svg>
+  );
+}
+
 /** Outline medical cross — medical expertise / performed by doctors. */
 export function MedicalCrossIcon(props: IconProps) {
   return (
