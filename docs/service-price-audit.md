@@ -45,7 +45,7 @@ Worker shown in Bookio: "LINA ESTETIKA" (single resource). The widget header als
 
 | ID | Issue | How the website handles it |
 |---|---|---|
-| D1 | "Výplň nazolabiálnych vrások kyselinou hyalurónovou" appears **twice** with different prices (od 170 € and 160 €). | Both shown exactly as listed, with a note to confirm. **Client must confirm which is current.** |
+| D1 | "Výplň nazolabiálnych vrások kyselinou hyalurónovou" appears **twice** with different prices (od 170 € and 160 €). | Both shown exactly as listed, with a note to confirm. **Resolved 2026-12-10:** the clinic confirmed one service at a fixed 170 € (20 min); the duplicate was removed. |
 | D2 | Spelling in Bookio: "ústeho" (→ ústneho), "biorevitálizácia" (→ biorevitalizácia), "lososie spermie". | Website uses corrected spelling for display; exact Bookio names are kept in `src/data/services.ts` (`bookioName`). Client may want to fix them in Bookio. |
 | D3 | **Profhilo BODY** (paže, okolie pupka, nad kolenami) from the brief is **not in Bookio**. Only "Profhilo - ošetrenie rúk" exists. | Not published as a service. "Ošetrenie rúk" is shown under its Bookio name. Client should confirm whether "ruky" means hands or arms. |
 | D4 | **Sculptra Glow Protocol / Sculptra Lifting Protocol** are not in Bookio — only "Sculptra (1h)". | One Sculptra page, no protocol names. |

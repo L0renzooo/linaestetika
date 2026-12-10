@@ -422,7 +422,7 @@ export const zones: Zone[] = [
     description: "Zjemnenie rýh medzi nosom a kútikmi úst.",
     x: 40,
     y: 64,
-    serviceIds: ["ha-nazolabialne-od-170", "ha-nazolabialne-160"],
+    serviceIds: ["ha-nazolabialne"],
   },
   {
     id: "pery",

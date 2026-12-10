@@ -74,8 +74,8 @@ export const services: Service[] = [
   { ...v, id: "ha-lica", sourceName: "Modelácia líc kyselinou hyalurónovou (30min.)", name: "Modelácia líc", category: "Modelácia tváre kyselinou hyalurónovou", treatment: "kyselina-hyaluronova", price: 189, durationMinutes: 30 },
   { ...v, id: "ha-ocne-okolie", sourceName: "Modelácia očného okolia kyselinou hyalurónovou (20min.)", name: "Modelácia očného okolia", category: "Modelácia tváre kyselinou hyalurónovou", treatment: "kyselina-hyaluronova", price: 220, durationMinutes: 20 },
   { ...v, id: "ha-rozpustenie", sourceName: "Rozpustenie kyseliny hyalurónovej (20min.)", name: "Rozpustenie kyseliny hyalurónovej", category: "Modelácia tváre kyselinou hyalurónovou", treatment: "kyselina-hyaluronova", price: 65, durationMinutes: 20, notStartingPrice: true },
-  { ...v, id: "ha-nazolabialne-od-170", sourceName: "Výplň nazolabiálnych vrások kyselinou hyalurónovou (20min.)", name: "Výplň nazolabiálnych vrások", category: "Modelácia tváre kyselinou hyalurónovou", treatment: "kyselina-hyaluronova", price: 170, qualifier: "od", durationMinutes: 20, flag: "Konečnú cenu vám potvrdíme pred ošetrením." },
-  { ...v, id: "ha-nazolabialne-160", sourceName: "Výplň nazolabiálnych vrások kyselinou hyalurónovou (20min.)", name: "Výplň nazolabiálnych vrások", category: "Modelácia tváre kyselinou hyalurónovou", treatment: "kyselina-hyaluronova", price: 160, durationMinutes: 20, flag: "Konečnú cenu vám potvrdíme pred ošetrením." },
+  // Former duplicate (od 170 € / 160 €) resolved 2026-12-10 by the clinic: one service, fixed 170 €.
+  { ...v, id: "ha-nazolabialne", sourceName: "Výplň nazolabiálnych vrások kyselinou hyalurónovou (20min.)", name: "Výplň nazolabiálnych vrások", category: "Modelácia tváre kyselinou hyalurónovou", treatment: "kyselina-hyaluronova", price: 170, durationMinutes: 20, flag: "Konečnú cenu vám potvrdíme pred ošetrením.", verifiedAt: "2026-12-10" },
 
   // Pery
   { ...v, id: "pery-05", sourceName: "Modelácia pier kyselinou hyalurónovou 0,5ml (30min.)", name: "Modelácia pier 0,5 ml", category: "Pery", treatment: "pery", price: 100, durationMinutes: 30 },
